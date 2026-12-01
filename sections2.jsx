@@ -4,6 +4,7 @@ function Plans() {
   const plans = [
   { name: "Book a Session", cta: "Book a Session", price: "£18", unit: "Non-Member\nDrop In", sub: "£9 – Membership price for additional sessions", desc: "Pay as you go — perfect for your first visit.", features: ["1 × 60min Session", "Hydration included"], bookUrl: window.SF_BOOKING_URL },
   { name: "Membership", cta: "Buy a Membership", price: "£55", desc: "4 sessions a month, then 50% off additional sessions.", features: ["4 × 60min Sessions / month", "50% off extra sessions", "Priority Booking"], popular: true, bookUrl: window.SF_REGULARS_SIGNUP_URL },
+  { name: "Unlimited Membership", cta: "Buy Unlimited", price: "£99", desc: "12 sessions a month, then just £9 per additional session.", features: ["12 × 60min Sessions / month", "£9 per additional session", "10% off Private Hire", "Hydration included"], bookUrl: window.SF_UNLIMITED_URL },
   { name: "Private Hire", cta: "Book Private Hire", price: "£120", desc: "Hire the whole venue for birthdays, hen do's or just a group get together (Max 8 people).", bookUrl: window.SF_PRIVATE_HIRE_URL },
   { name: "Gift Card", cta: "Buy a Gift Card", pre: "From", price: "£18", desc: "The perfect gift for friends and family.", features: ["£18 – 1 session", "£36 – 2 sessions", "£54 – 3 sessions"], bookUrl: window.SF_GIFT_CARD_URL }];
 
@@ -16,9 +17,9 @@ function Plans() {
           {!window.SF_BOOKINGS_LIVE &&
           <p className="plans__notice">Hold tight — online booking is launching very soon.</p>
           }
-          <p className="plans__format">Book a Session and Membership sessions are shared with other guests and hosted by a guide. Want the space to yourselves? Choose Private Hire. Live session times and availability are shown when you book.</p>
+          <p className="plans__format">Book a Session and membership sessions are shared with other guests and hosted by a guide. Want the space to yourselves? Choose Private Hire. Live session times and availability are shown when you book.</p>
         </div>
-        <div className="plan-grid plan-grid--quad">
+        <div className="plan-grid plan-grid--cards">
           {plans.map((p, i) =>
           <Reveal key={p.name} delay={i * 90} className={`plan ${p.popular ? "plan--pop" : ""}`}>
               {p.popular && <span className="plan__badge">Popular</span>}
