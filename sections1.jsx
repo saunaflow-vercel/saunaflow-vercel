@@ -7,8 +7,7 @@ function splitWords(text) {
 }
 
 const HERO_SLIDES = [
-  { src: "assets/hero-ealing-oak.jpg", alt: "Sauna + Flow's sauna trailer beneath a large oak tree at Ealing Cricket Club", pos: "center 42%", posM: "18% 50%" },
-  { src: "assets/hero-slide-trailer-plunge.jpg", alt: "The sauna trailer behind the cold plunge tub", pos: "50% 40%", posM: "50% 50%" },
+  { src: "assets/hero-slide-trailer-plunge.jpg", alt: "The sauna trailer behind the cold plunge tub", pos: "50% 56%", posM: "50% 50%" },
   { src: "assets/hero-slide-couple-drinks.jpg", alt: "Two guests sharing a drink after a session", pos: "50% 62%", posM: "78% 50%", hM: "140%", bM: "8%" },
   { src: "assets/hero-slide-sauna-bench.jpg", alt: "Sunlight on the cedar benches inside the sauna", pos: "50% 55%", posM: "50% 50%" },
   { src: "assets/hero-slide-sauna-friends.jpg", alt: "Two friends smiling in the sauna", pos: "50% 45%", posM: "93% 50%", hM: "120%", bM: "5.5%" },
@@ -22,10 +21,13 @@ function Hero({ onBook }) {
   useEffect(() => {
     const ready = () => setSlidesReady(true);
     if (document.readyState === "complete") ready(); else window.addEventListener("load", ready, { once: true });
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setInterval(() => setSlide((i) => (i + 1) % HERO_SLIDES.length), 6500);
-    return () => { clearInterval(t); window.removeEventListener("load", ready); };
+    return () => window.removeEventListener("load", ready);
   }, []);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setTimeout(() => setSlide((i) => (i + 1) % HERO_SLIDES.length), slide === 0 ? 10000 : 6500);
+    return () => clearTimeout(t);
+  }, [slide]);
   const showClosure = Date.now() < new Date("2026-11-09T00:00:00").getTime();
   const heroRef = useRef(null),bgRef = useRef(null),contentRef = useRef(null);
   useEffect(() => {
