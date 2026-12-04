@@ -555,3 +555,16 @@ body.banner-dismissed { --banner-h: 0px; }
   .abanner__x { padding: 0 10px 0 2px; }
 }
 @media (prefers-reduced-motion: reduce) { .abanner__track { animation: none; } }
+
+/* ============================================================
+   Cookie banner
+   ============================================================ */
+.cookie { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 300; max-width: 720px; margin: 0 auto; display: flex; align-items: center; gap: 18px; padding: 18px 20px; background: var(--coal-ink); color: var(--on-dark-2); border: 1px solid rgba(230,193,90,.35); border-radius: var(--r-md); box-shadow: 0 20px 50px -20px rgba(0,0,0,.7); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; }
+.cookie p { margin: 0; flex: 1; }
+.cookie a { color: var(--gold); }
+.cookie__actions { display: flex; gap: 10px; flex: none; }
+.cookie__btn { font-family: var(--font-sans); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 11px 20px; border-radius: var(--r-pill); border: 1px solid rgba(255,255,255,.28); background: transparent; color: var(--on-dark-1); cursor: pointer; transition: background var(--dur), border-color var(--dur); }
+.cookie__btn:hover { border-color: var(--gold); }
+.cookie__btn--accept { background: var(--gold); color: var(--coal-deep); border-color: var(--gold); }
+.cookie__btn--accept:hover { background: var(--gold-light); }
+@media (max-width: 640px) { .cookie { flex-direction: column; align-items: stretch; gap: 14px; } .cookie__btn { flex: 1; } }

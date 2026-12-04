@@ -238,6 +238,8 @@ function Footer() {
             <a href="privacy.html">Privacy Policy</a>
             <span> · </span>
             <a href="waiver.html">Waiver &amp; Health Declaration</a>
+            <span> · </span>
+            <a href="#" onClick={(e) => { e.preventDefault(); window.sfOpenConsent && window.sfOpenConsent(); }}>Cookie Settings</a>
           </p>
           <p>Heat. Cold. Connect.</p>
         </div>
