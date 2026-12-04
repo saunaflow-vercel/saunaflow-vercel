@@ -1,6 +1,7 @@
-/* Cookie consent + Google tag (Google Ads). The Google tag is NOT loaded until the
-   visitor accepts; choice is remembered in localStorage and can be changed any
-   time via sfOpenConsent() (the "Cookie Settings" footer link). */
+/* Cookie consent + Google tag (Google Ads) using Google Consent Mode (advanced).
+   Cookies/identifiers are only enabled after the visitor accepts; the choice is
+   remembered in localStorage and can be changed any time via sfOpenConsent()
+   (the "Cookie Settings" footer link). */
 (function () {
   var TAG_ID = "AW-18578084546", KEY = "sf_cookie_consent";
   window.dataLayer = window.dataLayer || [];
@@ -9,22 +10,21 @@
   var denied = { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied" };
   var granted = { ad_storage: "granted", ad_user_data: "granted", ad_personalization: "granted", analytics_storage: "granted" };
   gtag("consent", "default", denied);
+  gtag("set", "ads_data_redaction", true);
+  if (read() === "granted") gtag("consent", "update", granted);
 
-  var loaded = false, banner = null;
+  /* Consent Mode (advanced): the tag loads on every visit so Google can detect it,
+     but sets no cookies and reads no identifiers until consent is "granted". */
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=" + TAG_ID;
+  document.head.appendChild(s);
+  gtag("js", new Date());
+  gtag("config", TAG_ID);
+
+  var banner = null;
   function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function write(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
-
-  function loadTag() {
-    if (loaded) return;
-    loaded = true;
-    gtag("consent", "update", granted);
-    var s = document.createElement("script");
-    s.async = true;
-    s.src = "https://www.googletagmanager.com/gtag/js?id=" + TAG_ID;
-    document.head.appendChild(s);
-    gtag("js", new Date());
-    gtag("config", TAG_ID);
-  }
 
   function clearGoogleCookies() {
     var host = location.hostname.replace(/^www\./, "");
@@ -41,7 +41,7 @@
 
   function choose(value) {
     write(value);
-    if (value === "granted") loadTag();
+    if (value === "granted") gtag("consent", "update", granted);
     else { gtag("consent", "update", denied); clearGoogleCookies(); }
     hide();
   }
@@ -71,8 +71,7 @@
 
   function init() {
     var saved = read();
-    if (saved === "granted") loadTag();
-    else if (saved !== "denied") show();
+    if (saved !== "granted" && saved !== "denied") show();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
