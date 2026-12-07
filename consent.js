@@ -69,6 +69,16 @@
 
   window.sfOpenConsent = show;
 
+  /* Google Ads conversion "Begin checkout" (Book button click), then go to Periode. */
+  var CONVERSION = TAG_ID + "/izTfCIjWiccdEMKl3JpF";
+  window.sfTrackBook = function (url) {
+    var done = false;
+    function go() { if (!done) { done = true; window.location.href = url; } }
+    if (!(window.google_tag_manager && window.google_tag_manager[TAG_ID])) { go(); return; }
+    gtag("event", "conversion", { send_to: CONVERSION, value: 1.0, currency: "GBP", event_callback: go });
+    setTimeout(go, 500);
+  };
+
   function init() {
     var saved = read();
     if (saved !== "granted" && saved !== "denied") show();

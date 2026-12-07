@@ -37,7 +37,7 @@ function Plans() {
               )}
               </div>
               }
-              <Button variant={p.popular ? "dark" : "outline"} arrow magnetic disabled={!window.SF_BOOKINGS_LIVE} onClick={() => { p.bookUrl ? window.location.href = p.bookUrl : scrollToId("contact"); }}>{window.SF_BOOKINGS_LIVE ? p.cta : "Coming Soon"}</Button>
+              <Button variant={p.popular ? "dark" : "outline"} arrow magnetic disabled={!window.SF_BOOKINGS_LIVE} onClick={() => { p.bookUrl ? window.sfTrackBook(p.bookUrl) : scrollToId("contact"); }}>{window.SF_BOOKINGS_LIVE ? p.cta : "Coming Soon"}</Button>
             </Reveal>
           )}
         </div>
