@@ -8,7 +8,7 @@ function splitWords(text) {
 
 const HERO_SLIDES = [
   { src: "assets/hero-slide-trailer-plunge.jpg", alt: "The sauna trailer behind the cold plunge tub", pos: "50% 56%", posM: "50% 50%" },
-  { src: "assets/hero-slide-couple-drinks.jpg", alt: "Two guests sharing a drink after a session", pos: "50% 62%", posM: "78% 50%", hM: "140%", bM: "8%" },
+  { src: "assets/hero-slide-founders.jpg", alt: "Twig and Hema in front of the Sauna + Flow sauna trailer", pos: "50% 45%", posM: "58% 50%", hM: "125%", bM: "10%" },
   { src: "assets/hero-slide-sauna-bench.jpg", alt: "Sunlight on the cedar benches inside the sauna", pos: "50% 55%", posM: "50% 50%" },
   { src: "assets/hero-slide-sauna-friends.jpg", alt: "Two friends smiling in the sauna", pos: "50% 45%", posM: "93% 50%", hM: "120%", bM: "5.5%" },
   { src: "assets/hero-slide-ramp-bucket.jpg", alt: "Slides and a sauna bucket on the trailer ramp", pos: "50% 70%", posM: "50% 50%" },
