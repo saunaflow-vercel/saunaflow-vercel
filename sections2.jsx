@@ -6,7 +6,7 @@ function Plans() {
   { name: "Membership", cta: "Buy a Membership", price: "£55", desc: "4 sessions a month, then just £9 per additional session.", features: ["4 × 60min Sessions / month", "£9 per additional session", "Hydration included", "5% off Private Hire"], popular: true, bookUrl: window.SF_REGULARS_SIGNUP_URL },
   { name: "Unlimited Membership", cta: "Buy Unlimited", price: "£99", desc: "12 sessions a month, then just £9 per additional session.", features: ["12 × 60min Sessions / month", "£9 per additional session", "Hydration included", "10% off Private Hire"], bookUrl: window.SF_UNLIMITED_URL },
   { name: "Private Hire", cta: "Book Private Hire", price: "£120", desc: "Hire the whole venue for birthdays, hen do's or just a group get together (Max 8 people).", bookUrl: window.SF_PRIVATE_HIRE_URL },
-  { name: "Gift Card", cta: "Buy a Gift Card", pre: "From", price: "£18", desc: "The perfect gift for friends and family.", features: ["£18 – 1 session", "£36 – 2 sessions", "£54 – 3 sessions"], bookUrl: window.SF_GIFT_CARD_URL }];
+  { name: "Gift Card", cta: "Buy a Gift Card", pre: "From", price: "£18", unit: "to £120", desc: "The perfect gift for friends and family.", bookUrl: window.SF_GIFT_CARD_URL }];
 
   return (
     <section id="plans" className="section plans">
