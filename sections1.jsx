@@ -15,6 +15,53 @@ const HERO_SLIDES = [
   { src: "assets/hero-slide-sign-wall.jpg", alt: "The Sauna + Flow sign on the hessian screen", pos: "50% 72%", posM: "50% 50%" }
 ];
 
+const XMAS_HOURS = [
+  { d: "Fri 18 Dec", t: "9am – 12pm · 5 – 8:30pm" },
+  { d: "Sat 19 Dec", t: "9am – 12:30pm · 4 – 7:30pm" },
+  { d: "Sun 20 Dec", t: "9am – 12:30pm · 4 – 7:30pm" },
+  { d: "Mon 21 Dec", t: "5 – 8pm" },
+  { d: "Tue 22 Dec", closed: true },
+  { d: "Wed 23 Dec", t: "1 – 4:30pm · 6:15 – 8:30pm" },
+  { d: "Thu 24 Dec", tag: "Christmas Eve", t: "12 – 3:30pm" },
+  { d: "Fri 25 Dec", tag: "Christmas Day", closed: true },
+  { d: "Sat 26 Dec", tag: "Boxing Day", t: "10:15am – 1:45pm" },
+  { d: "Sun 27 Dec", t: "10:15am – 12:30pm · 4 – 6:15pm" },
+  { d: "Mon 28 & Tue 29 Dec", closed: true },
+  { d: "Wed 30 Dec", t: "1 – 4:30pm · 6:15 – 8:30pm" },
+  { d: "Thu 31 Dec", tag: "New Year's Eve", t: "1 – 4:30pm" },
+  { d: "Fri 1 Jan", tag: "New Year's Day", t: "1 – 4:30pm" },
+  { d: "Sat 2 Jan", t: "9am – 12:30pm · 4 – 7:30pm" }
+];
+
+function XmasHours({ open, onClose, onBook }) {
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => { if (e.key === "Escape") onClose(); };
+    document.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = prev; };
+  }, [open]);
+  if (!open) return null;
+  return (
+    <div className="xmas-overlay" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+      <div className="xmas" role="dialog" aria-modal="true" aria-label="Christmas opening hours">
+        <button className="xmas__close" aria-label="Close" onClick={onClose}><Icon name="x" size={20} /></button>
+        <span className="xmas__eyebrow">Fri 18 Dec – Sat 2 Jan</span>
+        <h2 className="xmas__h">Christmas <em>opening hours</em></h2>
+        <ul className="xmas__list">
+          {XMAS_HOURS.map((r) =>
+          <li key={r.d} className={r.closed ? "is-closed" : ""}>
+              <span className="xmas__day">{r.d}{r.tag && <small>{r.tag}</small>}</span>
+              <span className="xmas__time">{r.closed ? "Closed" : r.t}</span>
+            </li>
+          )}
+        </ul>
+        <Button variant="primary" onClick={() => { onClose(); onBook(); }}>Book now</Button>
+      </div>
+    </div>);
+}
+
 function Hero({ onBook }) {
   const [slide, setSlide] = useState(0);
   const [slidesReady, setSlidesReady] = useState(false);
@@ -28,7 +75,8 @@ function Hero({ onBook }) {
     const t = setTimeout(() => setSlide((i) => (i + 1) % HERO_SLIDES.length), slide === 0 ? 10000 : 6500);
     return () => clearTimeout(t);
   }, [slide]);
-  const showClosure = Date.now() < new Date("2026-11-09T00:00:00").getTime();
+  const showXmas = Date.now() < new Date("2027-01-03T00:00:00").getTime();
+  const [xmasOpen, setXmasOpen] = useState(false);
   const heroRef = useRef(null),bgRef = useRef(null),contentRef = useRef(null);
   useEffect(() => {
     const h = heroRef.current;
@@ -67,8 +115,8 @@ function Hero({ onBook }) {
             </div>
             <div style={{ maxWidth: 580, marginTop: 22 }}>
               <h2 className="hero__accent">{splitWords("Now booking at Ealing Cricket Club")}</h2>
-              {showClosure &&
-              <div className="hero__notice"><span className="dot" /><span><strong>Closed this weekend, 7th &amp; 8th November</strong> for the Ealing Cricket Club Firework Display.</span></div>
+              {showXmas &&
+              <div className="hero__notice"><span className="dot" /><span><strong>Christmas opening hours</strong> — 18 Dec to 2 Jan. <button type="button" className="hero__notice-link" onClick={() => setXmasOpen(true)}>See times</button></span></div>
               }
               <div className="hero__book"><Button variant="primary" magnetic onClick={onBook}>Book now</Button></div>
             </div>
@@ -76,6 +124,7 @@ function Hero({ onBook }) {
         </div>
       </div>
       <div className="hero__cue"><span>Scroll</span><span className="line" /></div>
+      {showXmas && <XmasHours open={xmasOpen} onClose={() => setXmasOpen(false)} onBook={onBook} />}
     </header>);
 
 }

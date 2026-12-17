@@ -186,6 +186,8 @@ body.banner-dismissed { --banner-h: 0px; }
 .hero__accent { animation: heroRise 2.4s var(--ease) 1.4s both; }
 .hero__lead { animation: heroRise 2.4s var(--ease) 1.9s both; }
 .hero__notice { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 18px; padding: 13px 18px; max-width: 460px; background: rgba(20,16,17,.66); border: 1px solid rgba(230,193,90,.45); border-radius: var(--r-md); backdrop-filter: blur(6px); color: var(--on-dark-2); font-size: 14px; line-height: 1.5; animation: heroRise 2.4s var(--ease) 1.9s both; }
+.hero__notice-link { background: none; border: none; padding: 0; margin-left: 4px; color: var(--gold); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.hero__notice-link:hover { color: var(--gold-light); }
 .hero__notice strong { color: var(--gold-light); font-weight: 700; }
 .hero__notice .dot { flex: none; width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; background: var(--gold); }
 .hero__book { animation: heroRise 2.4s var(--ease) 2.3s both; }
@@ -568,3 +570,22 @@ body.banner-dismissed { --banner-h: 0px; }
 .cookie__btn--accept { background: var(--gold); color: var(--coal-deep); border-color: var(--gold); }
 .cookie__btn--accept:hover { background: var(--gold-light); }
 @media (max-width: 640px) { .cookie { flex-direction: column; align-items: stretch; gap: 14px; } .cookie__btn { flex: 1; } }
+
+/* ============================================================
+   Christmas opening hours panel
+   ============================================================ */
+.xmas-overlay { position: fixed; inset: 0; z-index: 250; display: grid; place-items: center; padding: 20px; background: rgba(12,10,10,.72); backdrop-filter: blur(4px); }
+.xmas { position: relative; width: 100%; max-width: 520px; max-height: 94vh; overflow-y: auto; padding: 32px 32px 26px; background: var(--coal-ink); color: var(--on-dark-1); border: 1px solid rgba(230,193,90,.35); border-radius: var(--r-lg); box-shadow: 0 30px 80px -30px rgba(0,0,0,.8); }
+.xmas__close { position: absolute; top: 14px; right: 14px; background: none; border: none; color: rgba(244,241,234,.6); display: grid; place-items: center; cursor: pointer; padding: 6px; border-radius: 50%; transition: color var(--dur), background var(--dur); }
+.xmas__close:hover { color: var(--gold); background: rgba(255,255,255,.06); }
+.xmas__eyebrow { display: block; font-family: var(--font-sans); font-weight: 700; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+.xmas__h { font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.8rem, 5vw, 2.3rem); line-height: 1.1; margin: 0 0 14px; }
+.xmas__h em { font-style: italic; color: var(--gold); }
+.xmas__list { list-style: none; margin: 0 0 20px; padding: 0; }
+.xmas__list li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 7px 0; border-top: 1px solid rgba(255,255,255,.09); font-size: 14.5px; }
+.xmas__list li:last-child { border-bottom: 1px solid rgba(255,255,255,.09); }
+.xmas__day { font-family: var(--font-serif); font-size: 17px; }
+.xmas__day small { margin-left: 8px; font-family: var(--font-sans); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+.xmas__time { text-align: right; font-weight: 700; }
+.xmas__list li.is-closed .xmas__day, .xmas__list li.is-closed .xmas__time { color: var(--on-dark-3); font-weight: 400; }
+@media (max-width: 480px) { .xmas { padding: 36px 20px 24px; } .xmas__list li { flex-direction: column; align-items: flex-start; gap: 2px; } .xmas__time { text-align: left; } }
